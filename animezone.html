@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanis Sonon</title>
+<style>
+  :root {
+    --main-bg: #f30808;
+    --main-color: white;
+    --primary: #0d00ff;
+    --hover: #0966ca;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+  }
+
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { color: var(--hover); }
+  img { max-width: 100%; height: auto; border-radius: 8px; }
+  h1, h2 { margin: 0.5rem 0; }
+
+  header {
+    background: var(--main-bg);
+    color: var(--main-color);
+    padding: 1rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .logo h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  right: 0;
+  left: auto;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+  nav ul.show {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 60px;
+    right: 0;
+    width: 250px;
+    background: var(--main-bg);
+    padding: 1rem;
+    gap: 1rem;
+    z-index: 1000;
+  }
+
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+  }
+
+  .burger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: all 0.3s ease;
+  }
+
+  .burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .burger.active span:nth-child(2) { opacity: 0; }
+  .burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
+  .projets {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 2rem;
+  }
+
+  .card {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  flex: 1 1 30%;
+  box-sizing: border-box;
+  background: white;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.card.show {
+  animation: fadeInUp 0.6s forwards;
+}
+
+ @keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+  }
+
+  .plan {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .highlight {
+    background: #f0f0f0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .container {
+    max-width: 700px;
+    background: white;
+    padding: 2rem;
+    margin: 2rem auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .container article p { text-align: justify; line-height: 1.6; }
+
+  aside {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #fafafa;
+    border-left: 4px solid #333;
+  }
+
+  .formulaire {
+    background: #f2f2f2;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .form-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  label { font-weight: bold; margin-bottom: 0.3rem; display: block; }
+  input, select, button {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  }
+
+  .checkbox { display: flex; align-items: center; gap: 0.5rem; }
+  button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  button:hover { background: var(--hover); }
+
+  footer {
+    background: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  @media (max-width:768px){
+   nav ul {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 60px;
+    right: -300px; /* caché hors écran */
+    width: 250px;
+    background: var(--main-bg);
+    padding: 1rem;
+    gap: 1rem;
+    z-index: 1000;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  nav ul.show {
+    right: 0; /* glisse de droite vers gauche */
+    opacity: 1;
+  }
+    .burger { display: flex; }
+    .projets { flex-direction: column; }
+    .card { width: 100%; }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  .back-to-menu {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    padding: 0.7rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+    z-index: 1000;
+  }
+
+  .back-to-menu:hover {
+    background: var(--hover);
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav>
+    <div class="logo"><h1>Animezone</h1></div>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">Projets</a></li>
+      <li><a href="connexion.html">Connexion</a></li>
+    </ul>
+    <div class="burger" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Projets -->
+  <section class="projets">
+    <div class="card">
+      <img src="luffy.jpg" alt="Luffy - One Piece">
+      <h2>One Piece</h2>
+      <a href="one piece.html">Histoire One Piece</a>
+      <p>Un pirate nommé Luffy rêve de devenir le roi des pirates en trouvant le One Piece.</p>
+      <a href="https://animationdigitalnetwork.com/video?search=one%20piece">Voir One Piece</a>
+    </div>
+
+    <div class="card">
+      <img src="naruto.jpg" alt="Naruto">
+      <h2>Naruto</h2>
+      <p>Un jeune ninja rejeté rêve de devenir Hokage, le chef de son village.</p>
+      <a href="https://animationdigitalnetwork.com/video?search=naruto">Voir Naruto</a>
+    </div>
+
+    <div class="card">
+      <img src="goku.jpg" alt="Goku - Dragon Ball">
+      <h2>Dragon Ball</h2>
+      <p>Suivez les aventures de Son Goku, un garçon à la force surhumaine, à la recherche des boules de cristal.</p>
+      <a href="https://animationdigitalnetwork.com/video?search=dragon%20ball">Voir Dragon Ball</a>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <section class="pricing">
+    <div class="plan">
+      <h2>Basic</h2>
+      <p>10€</p>
+      <ul><li>Option 1</li><li>Option 2</li></ul>
+      <button>Choisir</button>
+    </div>
+    <div class="plan highlight">
+      <h2>Pro</h2>
+      <p>20€</p>
+      <ul><li>Option 1</li><li>Option 2</li><li>Option 3</li></ul>
+      <button>Choisir</button>
+    </div>
+    <div class="plan">
+      <h2>Premium</h2>
+      <p>30€</p>
+      <ul><li>Option 1</li><li>Option 2</li><li>Option 3</li><li>Option 4</li></ul>
+      <button>Choisir</button>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="blog">
+    <div class="container">
+      <article>
+        <h2>Le monde fascinant des mangas</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Manga_collage.jpg" alt="Illustration mangas">
+        <p>
+          Les mangas sont des bandes dessinées japonaises qui couvrent une immense variété de genres : action, romance, fantasy, horreur, comédie, et bien plus encore.
+        </p>
+        <h2>Un art culturel unique</h2>
+        <p>
+          Chaque manga reflète un mélange unique de narration et de dessin. Les mangakas utilisent des styles visuels variés et des intrigues complexes pour immerger le lecteur dans leur univers.
+        </p>
+        <h2>Pour tous les âges et tous les goûts</h2>
+        <p>
+          Que l’on soit enfant ou adulte, il existe un manga pour chacun. Certains sont courts et légers, tandis que d’autres s’étendent sur des centaines de volumes.
+        </p>
+      </article>
+      <aside>
+        <h3>À propos des mangas</h3>
+        <p>
+          Les mangas inspirent également des animés, des films, des jeux vidéo et des produits dérivés. Ce média unique continue de captiver les fans à travers le monde.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  
+</main>
+
+<a href="#top" class="back-to-menu">⬆</a>
+<footer>@animezone</footer>
+
+<script>
+// Burger menu
+const burger = document.getElementById("burger");
+const navLinks = document.querySelector("nav ul");
+burger.addEventListener("click", () => {
+  burger.classList.toggle("active");
+  navLinks.classList.toggle("show");
+});
+
+// Animation cartes en cascade
+window.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add('show');
+    }, index * 200); // 200ms entre chaque carte
+  });
+});
+
+  // Formulaire
+  document.getElementById('inscriptionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nom = document.getElementById('nom').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+    const pays = document.getElementById('pays').value;
+    const conditions = document.getElementById('conditions').checked;
+
+    let erreurs = [];
+    if(nom === '') erreurs.push("Le nom est requis.");
+    if(!email.match(/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/)) erreurs.push("L'adresse email n'est pas valide.");
+    if(password.length < 6) erreurs.push("Le mot de passe doit contenir au moins 6 caractères.");
+    if(password !== confirm) erreurs.push("Les mots de passe ne correspondent pas.");
+    if(pays === '') erreurs.push("Veuillez sélectionner un pays.");
+    if(!conditions) erreurs.push("Vous devez accepter les conditions.");
+
+    if(erreurs.length > 0){
+      alert("Erreur(s) :\n\n" + erreurs.join("\n"));
+    } else {
+      alert("Formulaire envoyé avec succès !");
+    }
+  });
+</script>
+</body>
+</html>
